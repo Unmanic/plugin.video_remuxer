@@ -275,6 +275,9 @@ def on_worker_process(data):
 
         # Apply ffmpeg args to command
         data['exec_command'] = ['ffmpeg']
+        if os.path.splitext(abspath)[1].lower() in ['.avi', '.mpg', '.mpeg']:
+            # These containers can hold packets without a PTS, which some muxers (e.g. matroska) refuse to write
+            data['exec_command'] += ['-fflags', '+genpts']
         data['exec_command'] += ffmpeg_args
 
         # Set the parser
