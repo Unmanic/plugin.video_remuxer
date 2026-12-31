@@ -1,4 +1,7 @@
 
+**<span style="color:#56adda">0.0.14</span>**
+- Generate missing timestamps when remuxing AVI and MPEG files, fixes "Can't write packet with unknown timestamp"
+
 **<span style="color:#56adda">0.0.13</span>**
 - update ffmpeg helper to latest to avoid error when probe result contains the legitimate string "error"
 
